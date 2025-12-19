@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tredi Interiors - Luxury Italian Design System */
+
+@layer base {
+  :root {
+    /* Dark luxury palette */
+    --background: 30 5% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 30 8% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 30 8% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    /* Red accent - Tredi signature */
+    --primary: 0 72% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Warm wood tones */
+    --secondary: 30 15% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 30 10% 15%;
+    --muted-foreground: 30 10% 60%;
+
+    --accent: 35 30% 25%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 0 72% 45%;
+
+    --radius: 0px;
+
+    /* Custom tokens */
+    --gold: 43 74% 49%;
+    --cream: 40 30% 92%;
+    --charcoal: 30 5% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply relative text-sm tracking-wider uppercase font-medium text-foreground/80 
+           transition-colors duration-300 hover:text-foreground;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute left-0 bottom-0 w-0 h-[1px] bg-primary transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-8 py-4 text-sm tracking-widest uppercase
+           font-medium transition-all duration-300 hover:bg-primary/90 hover:scale-105;
+  }
+
+  .btn-outline {
+    @apply border border-foreground/30 text-foreground px-8 py-4 text-sm tracking-widest uppercase
+           font-medium transition-all duration-300 hover:bg-foreground hover:text-background;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-sm tracking-[0.3em] uppercase text-muted-foreground font-medium;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl;
+  }
+
+  .image-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-foreground via-cream to-foreground bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
